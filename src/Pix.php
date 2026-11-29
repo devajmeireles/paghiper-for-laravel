@@ -2,7 +2,7 @@
 
 namespace DevAjMeireles\PagHiper;
 
-use DevAjMeireles\PagHiper\Actions\Pix\{CancelPix, CreatePix, NotificationPix, StatusPix};
+use DevAjMeireles\PagHiper\Actions\Pix\{CancelPix, CreatePix, NotificationPix, RefundPix, StatusPix};
 use DevAjMeireles\PagHiper\DTO\Objects\{Basic, Item, Payer, Pix\PagHiperPixNotification};
 use DevAjMeireles\PagHiper\Enums\Cast;
 use DevAjMeireles\PagHiper\Traits\ShareableBaseConstructor;
@@ -34,6 +34,13 @@ class Pix
         $response = CancelPix::execute($transaction);
 
         return $this->cast->response($response, 'cancellation_request');
+    }
+
+    public function refund(string $transaction): Response|Collection|array|string
+    {
+        $response = RefundPix::execute($transaction);
+
+        return $this->cast->response($response, 'refund_request');
     }
 
     public function notification(string|Request $notification, ?string $transaction = null): PagHiperPixNotification|Response|Collection|array|string

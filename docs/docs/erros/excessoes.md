@@ -4,7 +4,7 @@ Em diversos casos você pode se deparar com excessões lançadas pelo `PagHiper 
 a explicação para as mais comuns excessões disponíveis:
 
 ```php
-DevAjMeireles\PagHiper\Exceptions\PagHiperException::class
+DevAjMeireles\PagHiper\Exceptions\PagHiperRejectException::class
 ```
 
 Erro genérico para todo caso onde a resposta da PagHiper seja `reject`.
