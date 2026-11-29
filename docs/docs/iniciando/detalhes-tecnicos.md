@@ -10,6 +10,8 @@ funcionalidades.
     - 8.0, ou superior
 - Versão do Laravel:
     - Acima do 9.x
+- Versão do Guzzle:
+    - 7.7, ou superior, incluindo o 8.x
 
 ## Facade
 
@@ -27,6 +29,9 @@ $billet = PagHiper::billet()->create(/* ... */)
 Por trás dos panos, `Paghiper for Laravel` utiliza o poder do <a href="https://laravel.com/docs/http-client" 
 target="_blank">cliente HTTP do Laravel</a>. Com isso, caso você precise escrever testes automatizados, 
 você deve seguir o esquema de testes do Laravel.
+
+O pacote aceita tanto o Guzzle 7 quanto o Guzzle 8, e a versão instalada é decidida pela sua aplicação. O Guzzle 8 
+exige o Laravel 13.26, ou superior, já que as versões anteriores do framework aceitam apenas o Guzzle 7.
 
 ## Resolvedores
 
@@ -93,5 +98,5 @@ public function boot(): void
 - Cobertura de Analise de Código (Level 5, 100%), <a href="https://phpstan.org/" target="_blank">PhpStan</a>
 
 <div class="alert alert-warning">
-    Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5.
+    Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5 e Guzzle 7 e 8 (Guzzle 8 apenas no Laravel 13).
 </div>

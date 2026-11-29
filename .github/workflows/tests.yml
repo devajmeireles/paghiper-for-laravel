@@ -24,6 +24,7 @@ jobs:
                 os: [ubuntu-latest]
                 php: [8.2, 8.3, 8.4, 8.5]
                 laravel: ['11.*', '12.*', '13.*']
+                guzzle: ['7.*', '8.*']
                 stability: [prefer-stable]
                 include:
                     - laravel: 11.*
@@ -38,8 +39,13 @@ jobs:
                       php: 8.5
                     - laravel: 13.*
                       php: 8.2
+                    # Guzzle 8 is only allowed by Laravel 13.26+.
+                    - laravel: 11.*
+                      guzzle: 8.*
+                    - laravel: 12.*
+                      guzzle: 8.*
 
-        name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+        name: P${{ matrix.php }} - L${{ matrix.laravel }} - G${{ matrix.guzzle }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
         steps:
             - name: Checkout code
@@ -59,7 +65,7 @@ jobs:
 
             - name: Install dependencies
               run: |
-                  composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
+                  composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "guzzlehttp/guzzle:${{ matrix.guzzle }}" --no-interaction --no-update
                   if [ -n "${{ matrix.carbon }}" ]; then composer require "nesbot/carbon:${{ matrix.carbon }}" --no-interaction --no-update; fi
                   composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
