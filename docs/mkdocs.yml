@@ -32,6 +32,7 @@ nav:
                 - Criando: recursos/pix/criando.md
                 - Status: recursos/pix/status.md
                 - Cancelando: recursos/pix/cancelando.md
+                - Estornando: recursos/pix/estornando.md
                 - Retorno Automático: recursos/pix/retorno.md
           - Utilidades:
                 - Casts: recursos/utilidades/casts.md
