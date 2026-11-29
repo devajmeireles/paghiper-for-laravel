@@ -76,6 +76,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../recursos/pix/cancelando/">Cancelando</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../recursos/pix/estornando/">Estornando</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../recursos/pix/retorno/">Retorno Automático</a>
                 </li>
     </ul>
@@ -136,6 +138,10 @@ funcionalidades.</p>
 <li>Acima do 9.x</li>
 </ul>
 </li>
+<li>Versão do Guzzle:<ul>
+<li>7.7, ou superior, incluindo o 8.x</li>
+</ul>
+</li>
 </ul>
 <h2 id="facade">Facade</h2>
 <p><code>Paghiper for Laravel</code> oferece uma <a href="https://laravel.com/docs/facades" target="_blank">Facade</a> para 
@@ -148,6 +154,8 @@ $billet = PagHiper::billet()-&gt;create(/* ... */)
 <p>Por trás dos panos, <code>Paghiper for Laravel</code> utiliza o poder do <a href="https://laravel.com/docs/http-client" 
 target="_blank">cliente HTTP do Laravel</a>. Com isso, caso você precise escrever testes automatizados, 
 você deve seguir o esquema de testes do Laravel.</p>
+<p>O pacote aceita tanto o Guzzle 7 quanto o Guzzle 8, e a versão instalada é decidida pela sua aplicação. O Guzzle 8 
+exige o Laravel 13.26, ou superior, já que as versões anteriores do framework aceitam apenas o Guzzle 7.</p>
 <h2 id="resolvedores">Resolvedores</h2>
 <p><code>Paghiper for Laravel</code> oferece recursos de resolvedores para viabilizar a definição de configurações em tempo de execução, 
 ideal para casos onde você precise <strong>sobescrever as configurações</strong> de <code>api</code> ou <code>token</code> do arquivo <code>.env</code>, 
@@ -203,7 +211,7 @@ public function boot(): void
 <li>Cobertura de Analise de Código (Level 5, 100%), <a href="https://phpstan.org/" target="_blank">PhpStan</a></li>
 </ul>
 <div class="alert alert-warning">
-    Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5.
+    Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5 e Guzzle 7 e 8 (Guzzle 8 apenas no Laravel 13).
 </div>
               
             </div>
