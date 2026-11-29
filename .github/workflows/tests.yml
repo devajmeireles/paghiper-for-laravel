@@ -27,9 +27,11 @@ jobs:
                 guzzle: ['7.*', '8.*']
                 stability: [prefer-stable]
                 include:
+                    # Laravel 11 is past security support, so Composer blocks every 11.x release due to open advisories.
                     - laravel: 11.*
                       testbench: 9.*
                       carbon: ^2.63
+                      insecure: true
                     - laravel: 12.*
                       testbench: 10.*
                     - laravel: 13.*
@@ -67,6 +69,7 @@ jobs:
               run: |
                   composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "guzzlehttp/guzzle:${{ matrix.guzzle }}" --no-interaction --no-update
                   if [ -n "${{ matrix.carbon }}" ]; then composer require "nesbot/carbon:${{ matrix.carbon }}" --no-interaction --no-update; fi
+                  if [ "${{ matrix.insecure }}" = "true" ]; then composer config policy.advisories.block false; fi
                   composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
             - name: Verifying pint
