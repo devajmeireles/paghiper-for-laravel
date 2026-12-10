@@ -1,7 +1,7 @@
 # Tratamento de Erro
 
-Em diversos casos você pode se deparar com excessões lançadas pelo `PagHiper for Laravel`. Nesta página você encontrará
-a explicação para as mais comuns excessões disponíveis:
+Em diversos casos você pode se deparar com exceções lançadas pelo `PagHiper for Laravel`. Nesta página você encontrará
+a explicação para as mais comuns exceções disponíveis:
 
 ```php
 DevAjMeireles\PagHiper\Exceptions\PagHiperRejectException::class
@@ -33,6 +33,6 @@ DevAjMeireles\PagHiper\Exceptions\WrongModelSetUpException::class
 
 Erro na montagem do modelador para uso na criação de PIX/Boleto Bancário
 
-<div class="alert alert-warning">
-    Não encontrou o que procurava? Abra uma issue no repositório reportando um bug.
-</div>
+::: warning
+Não encontrou o que procurava? Abra uma issue no repositório reportando um bug.
+:::

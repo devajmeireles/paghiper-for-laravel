@@ -26,11 +26,9 @@ A PagHiper aplica as seguintes regras:
 - No máximo 40 boletos por requisição
 - Somente boletos com o status `pending` são adicionados ao PDF
 
-<div class="alert alert-warning">
-    A documentação da PagHiper não descreve a resposta deste recurso. O pacote interpreta a resposta a partir de 
-    <code>status_request</code>, da mesma forma que o SDK oficial da PagHiper. Recomendamos usar o cast 
-    <code>Cast::Response</code> para inspecionar a resposta completa.
-</div>
+::: warning
+A documentação da PagHiper não descreve a resposta deste recurso. O pacote interpreta a resposta a partir de `status_request`, da mesma forma que o SDK oficial da PagHiper. Recomendamos usar o cast `Cast::Response` para inspecionar a resposta completa.
+:::
 
 ## Casts
 

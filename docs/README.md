@@ -2,36 +2,42 @@
 
 # Documentação do Usuário
 
-Estes documentos estão relacionados com a documentação disponibilizada através do link: https://devajmeireles.github.io/paghiper-for-laravel/. **Leia atentamente o guia abaixo para saber como realizar um ajuste na documentação.**
+Estes arquivos são a fonte da documentação publicada em https://devajmeireles.github.io/paghiper-for-laravel/. 
+**Leia o guia abaixo para saber como realizar um ajuste na documentação.**
 
 ## Detalhes Técnicos
 
-A documentação é feita com base em [MkDocs](https://www.mkdocs.org/), por essa razão você pode executar a documentação localmente para fins de correções ou melhorias.
+A documentação é feita com [VitePress](https://vitepress.dev/). As páginas são arquivos Markdown dentro desta pasta, 
+e a configuração, incluindo o menu lateral, fica em `.vitepress/config.mts`.
 
 ### Local
 
 1. Clone o repositório
-2. Instale o [MkDocs](https://www.mkdocs.org/user-guide/installation/)
-3. Faça o build com o seguinte comando:
+2. Instale o [Node.js](https://nodejs.org/) 20 ou superior
+3. Dentro da pasta `docs`, instale as dependências:
 
 ```bash
-mkdocs build --config-file ./docs/mkdocs.yml
+npm install
 ```
 
-4. Se preferir, rode o `mkdocs` como `server` para ver as mudanças em tempo real:
+4. Rode o servidor local para ver as mudanças em tempo real:
 
 ```bash
-mkdocs serve --config-file ./docs/mkdocs.yml
+npm run docs:dev
+```
+
+5. Para gerar o build e conferir o resultado final, incluindo as versões em Markdown e os arquivos `llms.txt`:
+
+```bash
+npm run docs:build
+npm run docs:preview
 ```
 
 ### Contribuindo
 
-1. Estando ciente do procedimento acima, execute o seguinte comando:
-    
-```bash
-mkdocs gh-deploy --config-file ./docs/mkdocs.yml --remote-branch <nome_da_branch>
-```
+Ao criar uma página nova, adicione o link dela em `sidebar`, no arquivo `.vitepress/config.mts`. É esse menu que 
+também define a ordem das páginas no `llms.txt` e no `llms-full.txt`.
 
-Em seguida crie um PR que aponte a sua branch criada para a branch `docs`.
+Crie um PR para a branch `main`. A documentação é publicada automaticamente no GitHub Pages após o merge.
 
 Em caso de dúvida ou dificuldade, [abra um issue no repositório](https://github.com/devajmeireles/paghiper-for-laravel/issues).

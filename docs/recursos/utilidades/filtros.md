@@ -30,7 +30,6 @@ $filter = Filter::make()
 As datas aceitam uma string no formato `Y-m-d` ou qualquer instância de `DateTimeInterface`, como o `Carbon`, que é 
 convertida automaticamente para o formato esperado pela PagHiper.
 
-<div class="alert alert-warning">
-    A PagHiper exige o <code>filter_date</code> sempre que <code>initial_date</code> ou <code>final_date</code> forem 
-    enviados. Sem ele, a listagem é recusada e uma excessão <code>PagHiperRejectException</code> é lançada.
-</div>
+::: warning
+A PagHiper exige o `filter_date` sempre que `initial_date` ou `final_date` forem enviados. Sem ele, a listagem é recusada e uma exceção `PagHiperRejectException` é lançada.
+:::

@@ -1,15 +1,15 @@
 # Detalhes Técnicos
 
-`Paghiper for Laravel` foi criado para suportar aplicações Laravel a partir da versão 9, com PHP 8.0, no mais 
+`Paghiper for Laravel` foi criado para suportar aplicações Laravel a partir da versão 9, com PHP 8.1, no mais 
 alto padrão possível do PHP moderno, com cobertura de testes e fortemente tipado, garantindo estabilidade nas 
 funcionalidades.
 
 ## PHP & Laravel
 
 - Versão do PHP:
-    - 8.0, ou superior
+    - 8.1, ou superior
 - Versão do Laravel:
-    - Acima do 9.x
+    - 9.x, ou superior
 - Versão do Guzzle:
     - 7.7, ou superior, incluindo o 8.x
 
@@ -97,6 +97,6 @@ public function boot(): void
 - Cobertura de Tipagem de Código (100%), <a href="https://pestphp.com" target="_blank">PestPHP</a>
 - Cobertura de Analise de Código (Level 5, 100%), <a href="https://phpstan.org/" target="_blank">PhpStan</a>
 
-<div class="alert alert-warning">
-    Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5 e Guzzle 7 e 8 (Guzzle 8 apenas no Laravel 13).
-</div>
+::: warning
+Os testes são executados apenas sob o Laravel 11, 12 e 13, com PHP 8.2 a 8.5 e Guzzle 7 e 8 (Guzzle 8 apenas no Laravel 13).
+:::

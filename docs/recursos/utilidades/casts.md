@@ -8,9 +8,9 @@ diferentes que visam interceptar a resposta e transforma-lá em algo, sendo eles
 - **Collect** ou **Collection**: resposta convertida para `Illuminate\Support\Collection`
 - **Response**: objeto original da resposta, `Illuminate\Http\Client\Response`
 
-<div class="alert alert-success">
-    Os casts estão disponíveis para interação com Boleto Bancário, PIX e Conta.
-</div>
+::: tip
+Os casts estão disponíveis para interação com Boleto Bancário, PIX e Conta.
+:::
 
 ```php
 use DevAjMeireles\PagHiper\Facades\PagHiper;

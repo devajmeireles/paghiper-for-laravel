@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`devajmeireles/paghiper-for-laravel`: a Laravel package wrapping the PagHiper payment API for Boleto (bank slip) and PIX. It's a package, not an app: there's no `artisan`, the test harness is Orchestra Testbench. User-facing docs live in `docs/` (MkDocs, pt-BR, published to GitHub Pages); code, identifiers and exception messages are in English.
+`devajmeireles/paghiper-for-laravel`: a Laravel package wrapping the PagHiper payment API for Boleto (bank slip) and PIX. It's a package, not an app: there's no `artisan`, the test harness is Orchestra Testbench. User-facing docs live in `docs/` (VitePress, pt-BR, dark only, published to GitHub Pages by `.github/workflows/docs.yml` on push to `main`); code, identifiers and exception messages are in English. Run them with `npm install && npm run docs:dev` inside `docs/`. The sidebar in `docs/.vitepress/config.mts` is also the source for `llms.txt`/`llms-full.txt` and the per-page `.md` copies that its `buildEnd` hook writes for AI agents, so a page missing from the sidebar is missing from those too.
 
 ## Commands
 
@@ -44,4 +44,4 @@ Pest, organized by area (`tests/Actions/{Billet,Pix,Account}`, `tests/Dto`, `tes
 ## Conventions
 
 - Pint config (`pint.json`) is PSR-12 plus `group_import` (grouped `use A\{B, C}`), aligned `=` and `=>`, and blank line before `return`/`if`/`foreach`/`throw`. Run Pint rather than formatting by hand. `tests/Structure/StructureTest.php` and `tests/Facades/PagHiperTest.php` are excluded from Pint.
-- A new endpoint usually means: action in `src/Actions/{Billet,Pix,Account}/`, method on `Billet`/`Pix`/`Account` calling `$this->cast->response($response, '<envelope>')`, a test file covering casts + reject, and a page under `docs/docs/recursos/` added to `docs/mkdocs.yml` nav.
+- A new endpoint usually means: action in `src/Actions/{Billet,Pix,Account}/`, method on `Billet`/`Pix`/`Account` calling `$this->cast->response($response, '<envelope>')`, a test file covering casts + reject, and a page under `docs/recursos/` added to the sidebar in `docs/.vitepress/config.mts`.
