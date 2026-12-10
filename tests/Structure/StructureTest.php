@@ -1,5 +1,6 @@
 <?php
 
+use DevAjMeireles\PagHiper\Account;
 use DevAjMeireles\PagHiper\Billet;
 use DevAjMeireles\PagHiper\DTO\Objects\Basic;
 use DevAjMeireles\PagHiper\DTO\Objects\Billet\Address;
@@ -81,4 +82,5 @@ test('shareable base structure should only be used in base class')
     ->toOnlyBeUsedIn([
         Pix::class,
         Billet::class,
+        Account::class,
     ]);
