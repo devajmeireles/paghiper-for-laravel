@@ -4,9 +4,10 @@
 build/
 vendor/
 coverage/
-docs/site/
 node_modules
 workspace
 .phpunit.cache/
 .phpunit.result.cache
 .php-cs-fixer.cache
+docs/.vitepress/cache
+docs/.vitepress/dist

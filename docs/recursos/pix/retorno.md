@@ -174,9 +174,9 @@ $user = $notification->modelable(); // 👈
 
 No exemplo acima, `$user` será uma instância de `\App\Models\User:1`.
 
-## Tratamento de Excessão
+## Tratamento de Exceção
 
-Como é de se esperar, caso haja algum erro na tentativa de capturar o modelador, uma excessão do tipo 
+Como é de se esperar, caso haja algum erro na tentativa de capturar o modelador, uma exceção do tipo 
 `NotificationModelNotFoundException` ou `ModelNotFoundException` será lançada. Para evitar esse comportamento
 você pode utilizar o método `modelable` com o parâmetro `false`:
 
