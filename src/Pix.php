@@ -2,8 +2,8 @@
 
 namespace DevAjMeireles\PagHiper;
 
-use DevAjMeireles\PagHiper\Actions\Pix\{CancelPix, CreatePix, NotificationPix, RefundPix, StatusPix};
-use DevAjMeireles\PagHiper\DTO\Objects\{Basic, Item, Payer, Pix\PagHiperPixNotification};
+use DevAjMeireles\PagHiper\Actions\Pix\{CancelPix, CreatePix, ListPix, NotificationPix, RefundPix, StatusPix};
+use DevAjMeireles\PagHiper\DTO\Objects\{Basic, Filter, Item, Payer, Pix\PagHiperPixNotification};
 use DevAjMeireles\PagHiper\Enums\Cast;
 use DevAjMeireles\PagHiper\Traits\ShareableBaseConstructor;
 use Illuminate\Database\Eloquent\Model;
@@ -41,6 +41,13 @@ class Pix
         $response = RefundPix::execute($transaction);
 
         return $this->cast->response($response, 'refund_request');
+    }
+
+    public function list(?Filter $filter = null): Response|Collection|array|string
+    {
+        $response = ListPix::execute($filter);
+
+        return $this->cast->response($response, 'transaction_list_request');
     }
 
     public function notification(string|Request $notification, ?string $transaction = null): PagHiperPixNotification|Response|Collection|array|string
