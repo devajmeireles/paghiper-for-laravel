@@ -9,7 +9,7 @@ diferentes que visam interceptar a resposta e transforma-lá em algo, sendo eles
 - **Response**: objeto original da resposta, `Illuminate\Http\Client\Response`
 
 <div class="alert alert-success">
-    Os casts estão disponíveis tanto para interação com Boleto Bancário como PIX.
+    Os casts estão disponíveis para interação com Boleto Bancário, PIX e Conta.
 </div>
 
 ```php

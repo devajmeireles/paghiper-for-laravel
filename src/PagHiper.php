@@ -27,6 +27,15 @@ class PagHiper
         return new Pix($cast);
     }
 
+    public function account(Cast $cast = Cast::Array): Account
+    {
+        if ($cast === Cast::BilletNotification || $cast === Cast::PixNotification) {
+            throw new UnsupportedCastTypeExcetion($cast->name);
+        }
+
+        return new Account($cast);
+    }
+
     public function resolveApiUsing(callable $callback): void
     {
         app()->singleton(ResolverApi::class, fn () => new ResolverApi($callback));

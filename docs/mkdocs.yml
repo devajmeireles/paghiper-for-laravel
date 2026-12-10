@@ -36,6 +36,9 @@ nav:
                 - Estornando: recursos/pix/estornando.md
                 - Listando: recursos/pix/listando.md
                 - Retorno Automático: recursos/pix/retorno.md
+          - Conta:
+                - Contas Bancárias: recursos/conta/contas-bancarias.md
+                - Notas Fiscais: recursos/conta/notas-fiscais.md
           - Utilidades:
                 - Casts: recursos/utilidades/casts.md
                 - Filtros: recursos/utilidades/filtros.md
