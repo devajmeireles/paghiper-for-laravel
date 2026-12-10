@@ -2,8 +2,8 @@
 
 namespace DevAjMeireles\PagHiper;
 
-use DevAjMeireles\PagHiper\Actions\Billet\{CancelBillet, CreateBillet, NotificationBillet, StatusBillet};
-use DevAjMeireles\PagHiper\DTO\Objects\{Basic, Item, Payer};
+use DevAjMeireles\PagHiper\Actions\Billet\{CancelBillet, CreateBillet, ListBillet, NotificationBillet, StatusBillet};
+use DevAjMeireles\PagHiper\DTO\Objects\{Basic, Filter, Item, Payer};
 use DevAjMeireles\PagHiper\DTO\Objects\Billet\PagHiperBilletNotification;
 use DevAjMeireles\PagHiper\Enums\Cast;
 use DevAjMeireles\PagHiper\Traits\ShareableBaseConstructor;
@@ -35,6 +35,13 @@ class Billet
         $response = CancelBillet::execute($transaction);
 
         return $this->cast->response($response, 'cancellation_request');
+    }
+
+    public function list(?Filter $filter = null): Response|Collection|array|string
+    {
+        $response = ListBillet::execute($filter);
+
+        return $this->cast->response($response, 'transaction_list_request');
     }
 
     public function notification(string|Request $notification, ?string $transaction = null): PagHiperBilletNotification|Response|Collection|array|string

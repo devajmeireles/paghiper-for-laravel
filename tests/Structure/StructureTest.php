@@ -4,6 +4,7 @@ use DevAjMeireles\PagHiper\Billet;
 use DevAjMeireles\PagHiper\DTO\Objects\Basic;
 use DevAjMeireles\PagHiper\DTO\Objects\Billet\Address;
 use DevAjMeireles\PagHiper\DTO\Objects\Billet\PagHiperBilletNotification;
+use DevAjMeireles\PagHiper\DTO\Objects\Filter;
 use DevAjMeireles\PagHiper\DTO\Objects\Item;
 use DevAjMeireles\PagHiper\DTO\Objects\Payer;
 use DevAjMeireles\PagHiper\DTO\Objects\Pix\PagHiperPixNotification;
@@ -56,6 +57,7 @@ test('makeable trait should only be used in objects')
         Item::class,
         Basic::class,
         Payer::class,
+        Filter::class,
     ]);
 
 test('resoveable trait should only be used in resolvers')
