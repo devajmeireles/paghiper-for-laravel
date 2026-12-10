@@ -28,6 +28,7 @@ nav:
                 - Status: recursos/boleto/status.md
                 - Cancelando: recursos/boleto/cancelando.md
                 - Listando: recursos/boleto/listando.md
+                - PDF de Múltiplos Boletos: recursos/boleto/pdf.md
                 - Retorno Automático: recursos/boleto/retorno.md
           - PIX:
                 - Criando: recursos/pix/criando.md
